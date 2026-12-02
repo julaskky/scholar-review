@@ -1,0 +1,43 @@
+SCHOLARREVIEW — FEATURE 2 INSTALLATION
+
+1. Copy the contents of this feature package into your existing D:\scholar-review folder, preserving the folder structure. Allow replacement of the listed existing files.
+
+2. In backend, activate your existing virtual environment:
+   cd /d D:\scholar-review\backend
+   .venv\Scripts\activate
+
+3. Install the new document-processing dependencies:
+   pip install "PyMuPDF>=1.24,<2" "python-docx>=1.1,<2"
+
+4. Start/restart FastAPI:
+   uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
+
+5. In another terminal:
+   cd /d D:\scholar-review\frontend
+   npm run dev
+
+6. Sign in and open Workspace > Documents (or http://localhost:5173/documents).
+
+Files replaced:
+- backend/app/db/models.py
+- backend/app/main.py
+- frontend/src/App.jsx
+- frontend/src/pages/Dashboard.jsx
+- frontend/src/services/api.js (the existing file is extended with upload/download functions)
+- frontend/src/styles/global.css (the existing file is extended with document-management styles)
+
+New files:
+- backend/app/api/documents.py
+- backend/app/services/document_service.py
+- backend/app/schemas/documents.py
+- frontend/src/pages/Documents.jsx
+
+Existing users and SQLite data are preserved. SQLAlchemy create_all creates the new documents table on application startup; it does not delete existing tables.
+
+Supported uploads:
+- Proposal: PDF or DOCX
+- Reviewer template: DOCX
+- Maximum: 25 MB per file
+- PDF: up to 1,000 pages
+
+Uploaded documents are stored under backend/storage/proposals/<user_id>/ and backend/storage/templates/<user_id>/ using random storage names. Original filenames are retained only as display/download names.
